@@ -107,6 +107,12 @@ export default async function AdminInsightsPage() {
           >
             Export for verification (CSV)
           </a>
+          <a
+            href="/admin/export/waitlist"
+            className="text-xs font-medium border border-border rounded-full px-4 py-2 hover:border-accent hover:text-accent transition-colors"
+          >
+            Export waitlist (CSV)
+          </a>
           {mode === "LIVE" && <a
             href="/admin/export/payouts"
             className="text-xs font-medium border border-border rounded-full px-4 py-2 hover:border-accent hover:text-accent transition-colors"

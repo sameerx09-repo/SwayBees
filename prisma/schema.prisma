@@ -292,3 +292,29 @@ model LoginRateLimit {
 
   @@index([expiresAt])
 }
+
+// Waitlist signups. `source` records where they came from (e.g. "report-card" =
+// the Instagram Report Card tool), so conversion can be compared per entry point.
+model WaitlistEntry {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  instagramHandle String?
+  // Filled in after the profile is read: Instagram's numeric id (stable even if
+  // the handle changes) and follower count, to prioritise who to invite first.
+  instagramUserId String?
+  followers       Int?
+  source          String   @default("report-card")
+  // Handle of the creator whose shared report card link brought this person in
+  // (set once, on first signup) — measures the share → signup loop.
+  referredBy      String?
+  createdAt       DateTime @default(now())
+}
+
+// Cache of the last Apify profile scrape per handle. Scraping costs real
+// money per run, so the report card tool reuses a snapshot for 24h and the share
+// image route renders from it without ever triggering a new scrape.
+model ProfileSnapshot {
+  handle    String   @id
+  data      Json
+  fetchedAt DateTime @default(now())
+}
