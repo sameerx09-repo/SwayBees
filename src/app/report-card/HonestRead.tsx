@@ -20,7 +20,7 @@ function Block({ title, items, tone }: { title: string; items: string[]; tone: "
 export function HonestRead({ a }: { a: Analysis }) {
   const h = a.honest;
   return (
-    <div className="w-full max-w-[640px] bg-surface border border-border rounded-3xl p-7 sm:p-10 flex flex-col gap-7 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.15)]">
+    <div id="honest-read" className="scroll-mt-6 w-full max-w-[640px] bg-surface border border-border rounded-3xl p-7 sm:p-10 flex flex-col gap-7 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.15)]">
       <div>
         <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-2">
           <span aria-hidden>🔒</span> Just for you · not on your card

@@ -65,3 +65,19 @@ body {
   padding: 2.5px;
   border-radius: 9999px;
 }
+
+/* Report card loading screen: step fade-in and a progress bar that eases toward 92% and waits. */
+@keyframes rc-step-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes rc-progress {
+  from { width: 4%; }
+  to { width: 92%; }
+}
+.rc-step-in { animation: rc-step-in 0.45s ease-out both; }
+.rc-progress { animation: rc-progress 24s cubic-bezier(0.15, 0.6, 0.3, 1) forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .rc-step-in, .rc-progress { animation: none; }
+  .rc-progress { width: 60%; }
+}
